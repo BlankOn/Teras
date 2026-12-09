@@ -8,8 +8,8 @@ import { DonationDialog } from '@/components/donation-dialog'
 
 export const Route = createFileRoute('/$lang/download')({ component: Download })
 
-// The rolling release is the one to hand most people; the daily stitch is the
-// development build, and carries the warning that goes with it.
+// The rolling release is the one to hand most people; Edge and the daily
+// stitch (the development build) each carry a warning explaining what they are.
 const ROLLING_DIR_URL = 'https://jahitan.blankonlinux.id/releases/current/'
 // Each release renames its image, so the page reads the directory listing to
 // find it. This is only the last-known-good answer, used until that listing
@@ -70,8 +70,11 @@ function useRollingRelease() {
   return release
 }
 
+const EDGE_ISO_URL =
+  'https://jahitan.blankonlinux.id/development/edge/release-candidate/current/blankon-live-image-edge-amd64.hybrid.iso'
+
 const DEVELOPMENT_ISO_URL =
-  'https://jahitan.blankonlinux.id/harian/current/blankon-live-image-amd64.hybrid.iso'
+  'https://jahitan.blankonlinux.id/development/praya/release-candidate/current/blankon-live-image-praya-amd64.hybrid.iso'
 
 // Each build names its own image, so the filename shown comes off the URL
 // rather than from one constant shared by both tabs.
@@ -100,7 +103,7 @@ function DownloadIcon({ className }: { className: string }) {
   )
 }
 
-// The download card and its file details. Both tabs are the same panel, only
+// The download card and its file details. Every tab is the same panel, only
 // the image they point at - and the warning - differ.
 function ReleasePanel({
   d,
@@ -115,7 +118,8 @@ function ReleasePanel({
   isoUrl: string
   sha256sumUrl: string
   releaseValue: string
-  warning?: string
+  // One paragraph per entry.
+  warning?: Array<string>
   // Only the build that moves every day is worth following with zsync.
   zsync?: boolean
   onDownload: () => void
@@ -126,9 +130,9 @@ function ReleasePanel({
     <>
       {warning && (
         <div className="mt-6 space-y-2 rounded-lg border border-yellow-400/40 bg-yellow-400/10 px-4 py-3 text-sm text-yellow-700 dark:text-yellow-300">
-          <p>{warning}</p>
-          <p>{d.dailyBuildRepo}</p>
-          <p>{d.dailyBuildContribute}</p>
+          {warning.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
         </div>
       )}
 
@@ -251,7 +255,7 @@ function Download() {
   const d = t.downloadPage
   const rolling = useRollingRelease()
 
-  const [tab, setTab] = useState<'rolling' | 'development'>('rolling')
+  const [tab, setTab] = useState<'rolling' | 'edge' | 'development'>('rolling')
   const [donationOpen, setDonationOpen] = useState(false)
   const donationTimer = useRef<ReturnType<typeof setTimeout>>(undefined)
   useEffect(() => () => clearTimeout(donationTimer.current), [])
@@ -266,6 +270,7 @@ function Download() {
 
   const tabs = [
     { id: 'rolling' as const, label: d.rollingTab },
+    { id: 'edge' as const, label: d.edgeTab },
     { id: 'development' as const, label: d.developmentTab },
   ]
 
@@ -311,13 +316,26 @@ function Download() {
           ) : (
             <RollingPending message={d.rollingChecking} />
           )
+        ) : tab === 'edge' ? (
+          <ReleasePanel
+            d={d}
+            isoUrl={EDGE_ISO_URL}
+            sha256sumUrl={`${EDGE_ISO_URL}.sha256sum`}
+            releaseValue={d.edgeReleaseValue}
+            warning={[d.edgeWarning]}
+            onDownload={askForDonation}
+          />
         ) : (
           <ReleasePanel
             d={d}
             isoUrl={DEVELOPMENT_ISO_URL}
             sha256sumUrl={`${DEVELOPMENT_ISO_URL}.sha256sum`}
             releaseValue={d.releaseTypeValue}
-            warning={d.dailyBuildWarning}
+            warning={[
+              d.dailyBuildWarning,
+              d.dailyBuildRepo,
+              d.dailyBuildContribute,
+            ]}
             zsync
             onDownload={askForDonation}
           />
