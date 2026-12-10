@@ -8,8 +8,8 @@ import { DonationDialog } from '@/components/donation-dialog'
 
 export const Route = createFileRoute('/$lang/download')({ component: Download })
 
-// The rolling release is the one to hand most people; Edge and the daily
-// stitch (the development build) each carry a warning explaining what they are.
+// The rolling release is the one to hand most people; the development builds
+// carry a warning explaining what they are, and Edge a plain description.
 const ROLLING_DIR_URL = 'https://jahitan.blankonlinux.id/releases/current/'
 // Each release renames its image, so the page reads the directory listing to
 // find it. This is only the last-known-good answer, used until that listing
@@ -106,12 +106,13 @@ function DownloadIcon({ className }: { className: string }) {
 }
 
 // The download card and its file details. Every tab is the same panel, only
-// the image they point at - and the warning - differ.
+// the image they point at - and the text above it - differ.
 function ReleasePanel({
   d,
   isoUrl,
   sha256sumUrl,
   releaseValue,
+  description,
   warning,
   zsync,
   onDownload,
@@ -120,6 +121,8 @@ function ReleasePanel({
   isoUrl: string
   sha256sumUrl: string
   releaseValue: string
+  // Says what the image is, for one that needs no caution.
+  description?: string
   // One paragraph per entry.
   warning?: Array<string>
   // Only the build that moves every day is worth following with zsync.
@@ -130,6 +133,10 @@ function ReleasePanel({
 
   return (
     <>
+      {description && (
+        <p className="mt-6 text-sm text-fd-muted-foreground">{description}</p>
+      )}
+
       {warning && (
         <div className="mt-6 space-y-2 rounded-lg border border-yellow-400/40 bg-yellow-400/10 px-4 py-3 text-sm text-yellow-700 dark:text-yellow-300">
           {warning.map((paragraph) => (
@@ -380,7 +387,7 @@ function Download() {
             isoUrl={EDGE_ISO_URL}
             sha256sumUrl={`${EDGE_ISO_URL}.sha256sum`}
             releaseValue={d.edgeReleaseValue}
-            warning={[d.edgeWarning]}
+            description={d.edgeDescription}
             onDownload={askForDonation}
           />
         )}

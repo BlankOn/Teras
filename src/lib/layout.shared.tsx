@@ -241,7 +241,7 @@ const translations = {
       edgeTab: 'Edge',
       developmentTab: 'Pengembangan',
       edgeReleaseValue: 'Kandidat Rilis',
-      edgeWarning:
+      edgeDescription:
         'Edge adalah sistem yang sangat minimalis berbasis BlankOn Linux Sinambung, berukuran sekitar 300 MB, yang ditujukan untuk dipasang di mesin edge atau home lab, atau menjadi tempat bereksperimen untuk membangun produk baru maupun melakukan riset di atasnya.',
       rollingReleaseValue: 'Rilis Bergulir',
       rollingChecking: 'Memeriksa rilis terbaru di jahitan.blankonlinux.id…',
@@ -494,7 +494,7 @@ const translations = {
       edgeTab: 'Edge',
       developmentTab: 'Development',
       edgeReleaseValue: 'Release Candidate',
-      edgeWarning:
+      edgeDescription:
         'Edge is a very minimalist system based on BlankOn Linux Sinambung, around 300 MB, intended to be deployed to edge machines or home labs, or to serve as a playground for building new products or doing research on top of it.',
       rollingReleaseValue: 'Rolling Release',
       rollingChecking:
