@@ -234,12 +234,15 @@ const translations = {
       typeValue: 'Live Image (Hybrid ISO)',
       releaseType: 'Rilis',
       releaseTypeValue: 'Jahitan Harian',
-      rollingTab: 'Rilis Bergulir',
+      prayaTab: 'Praya',
+      kdeTab: 'KDE',
+      xfceTab: 'XFCE',
+      rollingTab: 'Stabil',
       edgeTab: 'Edge',
       developmentTab: 'Pengembangan',
       edgeReleaseValue: 'Kandidat Rilis',
-      edgeWarning:
-        'Edge adalah sistem yang sangat minimalis, berukuran sekitar 300 MB, yang ditujukan untuk dipasang di mesin edge atau home lab, atau menjadi tempat bereksperimen untuk membangun produk baru maupun melakukan riset di atasnya.',
+      edgeDescription:
+        'Edge adalah sistem yang sangat minimalis berbasis BlankOn Linux Sinambung, berukuran sekitar 300 MB, yang ditujukan untuk dipasang di mesin edge atau home lab, atau menjadi tempat bereksperimen untuk membangun produk baru maupun melakukan riset di atasnya.',
       rollingReleaseValue: 'Rilis Bergulir',
       rollingChecking: 'Memeriksa rilis terbaru di jahitan.blankonlinux.id…',
       checksum: 'SHA256',
@@ -484,12 +487,15 @@ const translations = {
       typeValue: 'Live Image (Hybrid ISO)',
       releaseType: 'Release',
       releaseTypeValue: 'Daily Build',
-      rollingTab: 'Rolling Release',
+      prayaTab: 'Praya',
+      kdeTab: 'KDE',
+      xfceTab: 'XFCE',
+      rollingTab: 'Stable',
       edgeTab: 'Edge',
       developmentTab: 'Development',
       edgeReleaseValue: 'Release Candidate',
-      edgeWarning:
-        'Edge is a very minimalist system, around 300 MB, intended to be deployed to edge machines or home labs, or to serve as a playground for building new products or doing research on top of it.',
+      edgeDescription:
+        'Edge is a very minimalist system based on BlankOn Linux Sinambung, around 300 MB, intended to be deployed to edge machines or home labs, or to serve as a playground for building new products or doing research on top of it.',
       rollingReleaseValue: 'Rolling Release',
       rollingChecking:
         'Checking jahitan.blankonlinux.id for the latest release…',
