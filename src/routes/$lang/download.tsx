@@ -73,11 +73,13 @@ function useRollingRelease() {
 const EDGE_ISO_URL =
   'https://jahitan.blankonlinux.id/development/edge/release-candidate/current/blankon-live-image-edge-amd64.hybrid.iso'
 
-const DEVELOPMENT_ISO_URL =
-  'https://jahitan.blankonlinux.id/development/praya/release-candidate/current/blankon-live-image-praya-amd64.hybrid.iso'
+// Each desktop edition's development build sits in its own directory under
+// the same layout.
+const developmentIsoUrl = (edition: 'praya' | 'kde' | 'xfce') =>
+  `https://jahitan.blankonlinux.id/development/${edition}/release-candidate/current/blankon-live-image-${edition}-amd64.hybrid.iso`
 
 // Each build names its own image, so the filename shown comes off the URL
-// rather than from one constant shared by both tabs.
+// rather than from one constant shared by every tab.
 const isoFilename = (isoUrl: string) => isoUrl.split('/').pop() ?? ''
 // zsync speaks plain HTTP only, so the command gets an http:// URL even though
 // every link on this page stays on https.
@@ -255,7 +257,12 @@ function Download() {
   const d = t.downloadPage
   const rolling = useRollingRelease()
 
-  const [tab, setTab] = useState<'rolling' | 'edge' | 'development'>('rolling')
+  const [tab, setTab] = useState<'praya' | 'kde' | 'xfce' | 'edge'>('praya')
+  // Only Praya has a rolling release so far; the other desktops ship their
+  // development build alone.
+  const [prayaChannel, setPrayaChannel] = useState<'rolling' | 'development'>(
+    'rolling',
+  )
   const [donationOpen, setDonationOpen] = useState(false)
   const donationTimer = useRef<ReturnType<typeof setTimeout>>(undefined)
   useEffect(() => () => clearTimeout(donationTimer.current), [])
@@ -269,10 +276,35 @@ function Download() {
   }
 
   const tabs = [
-    { id: 'rolling' as const, label: d.rollingTab },
+    { id: 'praya' as const, label: d.prayaTab },
+    { id: 'kde' as const, label: d.kdeTab },
+    { id: 'xfce' as const, label: d.xfceTab },
     { id: 'edge' as const, label: d.edgeTab },
+  ]
+
+  const prayaChannels = [
+    { id: 'rolling' as const, label: d.rollingTab },
     { id: 'development' as const, label: d.developmentTab },
   ]
+
+  const developmentPanel = (edition: 'praya' | 'kde' | 'xfce') => {
+    const isoUrl = developmentIsoUrl(edition)
+    return (
+      <ReleasePanel
+        d={d}
+        isoUrl={isoUrl}
+        sha256sumUrl={`${isoUrl}.sha256sum`}
+        releaseValue={d.releaseTypeValue}
+        warning={[
+          d.dailyBuildWarning,
+          d.dailyBuildRepo,
+          d.dailyBuildContribute,
+        ]}
+        zsync
+        onDownload={askForDonation}
+      />
+    )
+  }
 
   return (
     <HomeLayout {...baseOptions(lang)}>
@@ -304,39 +336,51 @@ function Download() {
           ))}
         </div>
 
-        {tab === 'rolling' ? (
-          rolling ? (
-            <ReleasePanel
-              d={d}
-              isoUrl={rolling.isoUrl}
-              sha256sumUrl={rolling.sha256sumUrl}
-              releaseValue={d.rollingReleaseValue}
-              onDownload={askForDonation}
-            />
-          ) : (
-            <RollingPending message={d.rollingChecking} />
-          )
-        ) : tab === 'edge' ? (
+        {tab === 'praya' && (
+          <>
+            {/* A second, smaller switch, so it reads as part of the Praya tab
+                rather than as more tabs. */}
+            <div className="mt-6 inline-flex self-start rounded-lg border border-fd-border p-1">
+              {prayaChannels.map(({ id, label }) => (
+                <button
+                  key={id}
+                  type="button"
+                  aria-pressed={prayaChannel === id}
+                  onClick={() => setPrayaChannel(id)}
+                  className={`rounded-md px-3 py-1.5 text-sm font-medium transition-colors ${
+                    prayaChannel === id
+                      ? 'bg-fd-primary/10 text-fd-foreground'
+                      : 'text-fd-muted-foreground hover:text-fd-foreground'
+                  }`}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+            {prayaChannel === 'development' ? (
+              developmentPanel('praya')
+            ) : rolling ? (
+              <ReleasePanel
+                d={d}
+                isoUrl={rolling.isoUrl}
+                sha256sumUrl={rolling.sha256sumUrl}
+                releaseValue={d.rollingReleaseValue}
+                onDownload={askForDonation}
+              />
+            ) : (
+              <RollingPending message={d.rollingChecking} />
+            )}
+          </>
+        )}
+        {tab === 'kde' && developmentPanel('kde')}
+        {tab === 'xfce' && developmentPanel('xfce')}
+        {tab === 'edge' && (
           <ReleasePanel
             d={d}
             isoUrl={EDGE_ISO_URL}
             sha256sumUrl={`${EDGE_ISO_URL}.sha256sum`}
             releaseValue={d.edgeReleaseValue}
             warning={[d.edgeWarning]}
-            onDownload={askForDonation}
-          />
-        ) : (
-          <ReleasePanel
-            d={d}
-            isoUrl={DEVELOPMENT_ISO_URL}
-            sha256sumUrl={`${DEVELOPMENT_ISO_URL}.sha256sum`}
-            releaseValue={d.releaseTypeValue}
-            warning={[
-              d.dailyBuildWarning,
-              d.dailyBuildRepo,
-              d.dailyBuildContribute,
-            ]}
-            zsync
             onDownload={askForDonation}
           />
         )}
