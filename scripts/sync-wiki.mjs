@@ -87,7 +87,7 @@ function escapeMdxContent(content) {
     codeBlocks.push({
       start: match.index,
       end: match.index + match[0].length,
-      content: match[0]
+      content: match[0],
     })
   }
 
@@ -100,13 +100,19 @@ function escapeMdxContent(content) {
     let textBefore = content.slice(lastEnd, block.start)
 
     // Escape <email@domain> angle-bracket form to prevent MDX treating it as JSX
-    textBefore = textBefore.replace(/<([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6})>/g, (_, email) => {
-      return `&lt;${email}&gt;`
-    })
+    textBefore = textBefore.replace(
+      /<([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6})>/g,
+      (_, email) => {
+        return `&lt;${email}&gt;`
+      },
+    )
 
     // Escape standalone @ symbols (Twitter handles, etc) with backslash
     // but not when they're part of an email address
-    textBefore = textBefore.replace(/(?<![a-zA-Z0-9._%+-])@([a-zA-Z0-9_-]+)/g, '\\@$1')
+    textBefore = textBefore.replace(
+      /(?<![a-zA-Z0-9._%+-])@([a-zA-Z0-9_-]+)/g,
+      '\\@$1',
+    )
 
     result += textBefore + block.content
     lastEnd = block.end
@@ -114,10 +120,16 @@ function escapeMdxContent(content) {
 
   // Add remaining text after last code block
   let remainingText = content.slice(lastEnd)
-  remainingText = remainingText.replace(/<([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6})>/g, (_, email) => {
-    return `&lt;${email}&gt;`
-  })
-  remainingText = remainingText.replace(/(?<![a-zA-Z0-9._%+-])@([a-zA-Z0-9_-]+)/g, '\\@$1')
+  remainingText = remainingText.replace(
+    /<([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6})>/g,
+    (_, email) => {
+      return `&lt;${email}&gt;`
+    },
+  )
+  remainingText = remainingText.replace(
+    /(?<![a-zA-Z0-9._%+-])@([a-zA-Z0-9_-]+)/g,
+    '\\@$1',
+  )
   result += remainingText
 
   return result
@@ -134,10 +146,14 @@ function convertToMdx(content, filename, editPath, titleOverride) {
 
   const localeMatch = filename.match(/^.+\.([a-z]{2})\.md$/)
   bodyContent = rewriteWikiLinks(bodyContent, editPath, {
-    locale: localeMatch && KNOWN_LOCALES.includes(localeMatch[1]) ? localeMatch[1] : 'en',
+    locale:
+      localeMatch && KNOWN_LOCALES.includes(localeMatch[1])
+        ? localeMatch[1]
+        : 'en',
     knownLocales: KNOWN_LOCALES,
     exists: (repoPath) => existsSync(path.join(TEMP_DIR, repoPath)),
-    onMissing: (target) => console.warn(`  ⚠ ${editPath}: link target not found: ${target}`),
+    onMissing: (target) =>
+      console.warn(`  ⚠ ${editPath}: link target not found: ${target}`),
   })
 
   // Escape special MDX characters
@@ -145,7 +161,10 @@ function convertToMdx(content, filename, editPath, titleOverride) {
 
   if (processedContent.startsWith('---')) {
     // Inject editPath into existing frontmatter
-    return processedContent.replace(/^---\n/, `---\neditPath: ${JSON.stringify(editPath)}\n`)
+    return processedContent.replace(
+      /^---\n/,
+      `---\neditPath: ${JSON.stringify(editPath)}\n`,
+    )
   }
 
   // Quote values so titles containing YAML syntax (e.g. ": ") stay valid
@@ -164,7 +183,12 @@ const KNOWN_LOCALES = ['en', 'id']
 /**
  * Process directory recursively
  */
-async function processDirectory(sourceDir, targetDir, basePath = '', originalBasePath = '') {
+async function processDirectory(
+  sourceDir,
+  targetDir,
+  basePath = '',
+  originalBasePath = '',
+) {
   const entries = await fs.readdir(sourceDir, { withFileTypes: true })
 
   for (const entry of entries) {
@@ -184,16 +208,31 @@ async function processDirectory(sourceDir, targetDir, basePath = '', originalBas
       await fs.writeFile(
         path.join(newTargetDir, 'meta.json'),
         JSON.stringify({ title: humanize(entry.name) }, null, 2),
-        'utf-8'
+        'utf-8',
       )
-      await processDirectory(sourcePath, newTargetDir, path.join(basePath, slug), path.join(originalBasePath, entry.name))
+      await processDirectory(
+        sourcePath,
+        newTargetDir,
+        path.join(basePath, slug),
+        path.join(originalBasePath, entry.name),
+      )
     } else if (entry.isFile() && entry.name.endsWith('.md')) {
       // Convert markdown file to MDX
-      const originalRelPath = path.join(originalBasePath, entry.name).replace(/\\/g, '/')
+      const originalRelPath = path
+        .join(originalBasePath, entry.name)
+        .replace(/\\/g, '/')
       const content = await fs.readFile(sourcePath, 'utf-8')
       const isReadme = entry.name.toLowerCase() === 'readme.md'
-      const dirTitle = isReadme && originalBasePath ? humanize(path.basename(originalBasePath)) : undefined
-      const mdxContent = convertToMdx(content, entry.name, originalRelPath, dirTitle)
+      const dirTitle =
+        isReadme && originalBasePath
+          ? humanize(path.basename(originalBasePath))
+          : undefined
+      const mdxContent = convertToMdx(
+        content,
+        entry.name,
+        originalRelPath,
+        dirTitle,
+      )
 
       // Detect locale suffix: e.g. WikiGuidelines.id.md → base=wikiguidelines, locale=id
       const localeMatch = entry.name.match(/^(.+)\.([a-z]{2})\.md$/)
@@ -247,8 +286,12 @@ async function generateIndexes() {
     const items = []
     for (const entry of entries.filter((e) => e.isDirectory())) {
       try {
-        const page = await fs.readFile(path.join(sectionDir, entry.name, 'index.mdx'), 'utf-8')
-        const title = page.match(/^title:\s*(.+)$/m)?.[1].trim() ?? humanize(entry.name)
+        const page = await fs.readFile(
+          path.join(sectionDir, entry.name, 'index.mdx'),
+          'utf-8',
+        )
+        const title =
+          page.match(/^title:\s*(.+)$/m)?.[1].trim() ?? humanize(entry.name)
         items.push({ title, href: `/en/wiki/${dir}/${entry.name}` })
       } catch (error) {
         if (error.code !== 'ENOENT') throw error
@@ -257,7 +300,9 @@ async function generateIndexes() {
     items.sort((a, b) => a.title.localeCompare(b.title))
 
     const frontmatter = index.match(/^---\n[\s\S]*?\n---\n/)[0]
-    const list = items.map((item) => `- [${item.title}](${item.href})`).join('\n')
+    const list = items
+      .map((item) => `- [${item.title}](${item.href})`)
+      .join('\n')
     await fs.writeFile(indexPath, `${frontmatter}\n${list}\n`, 'utf-8')
     console.log(`  ✓ ${dir}/index.mdx lists ${items.length} pages`)
   }
@@ -295,19 +340,24 @@ async function generateMeta() {
   // Get all subdirectories (pages) in the wiki directory, excluding assets
   const entries = await fs.readdir(WIKI_DIR, { withFileTypes: true })
   const pages = entries
-    .filter(entry => entry.isDirectory() && !entry.name.startsWith('.') && entry.name !== 'assets')
-    .map(entry => entry.name)
+    .filter(
+      (entry) =>
+        entry.isDirectory() &&
+        !entry.name.startsWith('.') &&
+        entry.name !== 'assets',
+    )
+    .map((entry) => entry.name)
     .sort()
 
   const meta = {
     title: 'Wiki',
-    pages: pages
+    pages: pages,
   }
 
   await fs.writeFile(
     path.join(WIKI_DIR, 'meta.json'),
     JSON.stringify(meta, null, 2),
-    'utf-8'
+    'utf-8',
   )
 
   console.log(`  ✓ meta.json generated with ${pages.length} pages`)

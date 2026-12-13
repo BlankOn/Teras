@@ -20,15 +20,15 @@ npm run dev      # Start dev server on port 3000
 
 ## Scripts
 
-| Command            | Description                                    |
-| ------------------ | ---------------------------------------------- |
-| `npm run dev`      | Start development server                       |
-| `npm run sync-wiki`| Clone revival repo and sync wiki content       |
-| `npm run build`    | Build for production (auto-syncs wiki first)   |
-| `npm run test`     | Run tests (Vitest)                             |
-| `npm run lint`     | Run ESLint                                     |
-| `npm run check`    | Format with Prettier and fix linting           |
-| `npm run deploy`   | Deploy to Cloudflare Workers                   |
+| Command             | Description                                  |
+| ------------------- | -------------------------------------------- |
+| `npm run dev`       | Start development server                     |
+| `npm run sync-wiki` | Clone revival repo and sync wiki content     |
+| `npm run build`     | Build for production (auto-syncs wiki first) |
+| `npm run test`      | Run tests (Vitest)                           |
+| `npm run lint`      | Run ESLint                                   |
+| `npm run check`     | Format with Prettier and fix linting         |
+| `npm run deploy`    | Deploy to Cloudflare Workers                 |
 
 ## Project Structure
 
@@ -57,6 +57,7 @@ The wiki content is **automatically generated** from the [BlankOn revival reposi
 - The `sync-wiki` script runs automatically before each build (`prebuild` hook)
 
 To manually sync wiki content:
+
 ```bash
 npm run sync-wiki
 ```

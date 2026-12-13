@@ -3,7 +3,9 @@
 ## Purpose
 
 TBD - created by archiving change document-existing-codebase. Update Purpose after archive.
+
 ## Requirements
+
 ### Requirement: Content Collections
 
 The system SHALL define MDX content collections using Fumadocs `defineDocs` in `source.config.ts`.
@@ -393,4 +395,3 @@ Feedback UI text SHALL be translated for all supported languages.
 - **WHEN** the page language is English (`en`)
 - **THEN** feedback UI displays English text
 - **AND** rating prompt, success message, and error messages are in English
-
