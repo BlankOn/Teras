@@ -2,6 +2,7 @@ import { createFileRoute } from '@tanstack/react-router'
 import { CodeBlock, Pre } from 'fumadocs-ui/components/codeblock'
 import { HomeLayout } from 'fumadocs-ui/layouts/home'
 import { useEffect, useRef, useState } from 'react'
+import type { ReactNode } from 'react'
 import { baseOptions, getTranslations } from '@/lib/layout.shared'
 import SiteFooter from '@/components/site-footer'
 import { DonationDialog } from '@/components/donation-dialog'
@@ -9,8 +10,10 @@ import { DonationDialog } from '@/components/donation-dialog'
 export const Route = createFileRoute('/$lang/download')({ component: Download })
 
 // The rolling release is the one to hand most people; the development builds
-// carry a warning explaining what they are, and Edge a plain description.
-const ROLLING_DIR_URL = 'https://jahitan.blankonlinux.id/releases/current/'
+// carry a warning explaining what they are, and the Edge editions a plain
+// description.
+const ROLLING_DIR_URL =
+  'https://jahitan.blankonlinux.id/releases/praya/current/'
 // Each release renames its image, so the page reads the directory listing to
 // find it. This is only the last-known-good answer, used until that listing
 // arrives or when it can't be read.
@@ -71,7 +74,10 @@ function useRollingRelease() {
 }
 
 const EDGE_ISO_URL =
-  'https://jahitan.blankonlinux.id/development/edge/release-candidate/current/blankon-live-image-edge-amd64.hybrid.iso'
+  'https://jahitan.blankonlinux.id/releases/edge/current/blankon-live-image-edge-amd64.hybrid.iso'
+
+const EDGE_MONITORING_ISO_URL =
+  'https://jahitan.blankonlinux.id/releases/edge-monitor/current/blankon-live-image-edge-monitoring-amd64.hybrid.iso'
 
 // Each desktop edition's development build sits in its own directory under
 // the same layout.
@@ -115,6 +121,7 @@ function ReleasePanel({
   description,
   warning,
   zsync,
+  about,
   onDownload,
 }: {
   d: ReturnType<typeof getTranslations>['downloadPage']
@@ -127,6 +134,9 @@ function ReleasePanel({
   warning?: Array<string>
   // Only the build that moves every day is worth following with zsync.
   zsync?: boolean
+  // A longer write-up of the edition, kept below the file details so the
+  // download button stays near the top.
+  about?: ReactNode
   onDownload: () => void
 }) {
   const filename = isoFilename(isoUrl)
@@ -231,7 +241,54 @@ function ReleasePanel({
           </CodeBlock>
         </div>
       )}
+
+      {about}
     </>
+  )
+}
+
+// Renders `backtick` spans in translated text as inline code.
+function withInlineCode(text: string) {
+  return text.split('`').map((part, i) =>
+    i % 2 ? (
+      <code
+        key={i}
+        className="rounded bg-fd-muted px-1 py-0.5 font-mono text-[0.85em] text-fd-foreground"
+      >
+        {part}
+      </code>
+    ) : (
+      part
+    ),
+  )
+}
+
+function EdgeMonitoringAbout({
+  s,
+}: {
+  s: ReturnType<typeof getTranslations>['downloadPage']['edgeMonitoring']
+}) {
+  return (
+    <div className="mt-8">
+      <h2 className="mb-3 text-sm font-semibold uppercase tracking-wide text-fd-muted-foreground">
+        {s.title}
+      </h2>
+      <div className="space-y-3 text-sm text-fd-muted-foreground">
+        <p>{withInlineCode(s.setup)}</p>
+        <p>{s.servicesHeading}</p>
+        <ul className="list-disc space-y-1 pl-5">
+          {s.services.map(({ name, text }) => (
+            <li key={name}>
+              <span className="font-medium text-fd-foreground">{name}</span>:{' '}
+              {text}
+            </li>
+          ))}
+        </ul>
+        {s.closing.map((paragraph) => (
+          <p key={paragraph}>{paragraph}</p>
+        ))}
+      </div>
+    </div>
   )
 }
 
@@ -264,7 +321,9 @@ function Download() {
   const d = t.downloadPage
   const rolling = useRollingRelease()
 
-  const [tab, setTab] = useState<'praya' | 'kde' | 'xfce' | 'edge'>('praya')
+  const [tab, setTab] = useState<
+    'praya' | 'kde' | 'xfce' | 'edge' | 'edge-monitoring'
+  >('praya')
   // Only Praya has a rolling release so far; the other desktops ship their
   // development build alone.
   const [prayaChannel, setPrayaChannel] = useState<'rolling' | 'development'>(
@@ -287,6 +346,7 @@ function Download() {
     { id: 'kde' as const, label: d.kdeTab },
     { id: 'xfce' as const, label: d.xfceTab },
     { id: 'edge' as const, label: d.edgeTab },
+    { id: 'edge-monitoring' as const, label: d.edgeMonitoringTab },
   ]
 
   const prayaChannels = [
@@ -332,7 +392,7 @@ function Download() {
               onClick={() => setTab(id)}
               // The selected tab carries the underline down onto the border,
               // so the panel below reads as hanging off it.
-              className={`-mb-px border-b-2 px-4 py-2.5 text-sm font-medium transition-colors ${
+              className={`-mb-px border-b-2 px-3 py-2.5 sm:px-4 text-sm font-medium transition-colors ${
                 tab === id
                   ? 'border-fd-primary text-fd-foreground'
                   : 'border-transparent text-fd-muted-foreground hover:text-fd-foreground'
@@ -386,8 +446,19 @@ function Download() {
             d={d}
             isoUrl={EDGE_ISO_URL}
             sha256sumUrl={`${EDGE_ISO_URL}.sha256sum`}
-            releaseValue={d.edgeReleaseValue}
+            releaseValue={d.rollingReleaseValue}
             description={d.edgeDescription}
+            onDownload={askForDonation}
+          />
+        )}
+        {tab === 'edge-monitoring' && (
+          <ReleasePanel
+            d={d}
+            isoUrl={EDGE_MONITORING_ISO_URL}
+            sha256sumUrl={`${EDGE_MONITORING_ISO_URL}.sha256sum`}
+            releaseValue={d.rollingReleaseValue}
+            description={d.edgeMonitoring.intro}
+            about={<EdgeMonitoringAbout s={d.edgeMonitoring} />}
             onDownload={askForDonation}
           />
         )}
