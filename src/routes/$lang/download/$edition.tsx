@@ -1,4 +1,4 @@
-import { createFileRoute } from '@tanstack/react-router'
+import { Link, createFileRoute, notFound } from '@tanstack/react-router'
 import { CodeBlock, Pre } from 'fumadocs-ui/components/codeblock'
 import { HomeLayout } from 'fumadocs-ui/layouts/home'
 import { useEffect, useRef, useState } from 'react'
@@ -7,7 +7,18 @@ import { baseOptions, getTranslations } from '@/lib/layout.shared'
 import SiteFooter from '@/components/site-footer'
 import { DonationDialog } from '@/components/donation-dialog'
 
-export const Route = createFileRoute('/$lang/download')({ component: Download })
+// Each tab has its own URL; /$lang/download redirects to the first one.
+const EDITIONS = ['praya', 'kde', 'xfce', 'edge', 'edge-monitoring'] as const
+type Edition = (typeof EDITIONS)[number]
+const isEdition = (value: string): value is Edition =>
+  (EDITIONS as ReadonlyArray<string>).includes(value)
+
+export const Route = createFileRoute('/$lang/download/$edition')({
+  beforeLoad: ({ params }) => {
+    if (!isEdition(params.edition)) throw notFound()
+  },
+  component: Download,
+})
 
 // The rolling release is the one to hand most people; the development builds
 // carry a warning explaining what they are, and the Edge editions a plain
@@ -315,9 +326,9 @@ function Download() {
   const d = t.downloadPage
   const rolling = useRollingRelease()
 
-  const [tab, setTab] = useState<
-    'praya' | 'kde' | 'xfce' | 'edge' | 'edge-monitoring'
-  >('praya')
+  const { edition } = Route.useParams()
+  // beforeLoad has already turned anything else away.
+  const tab = edition as Edition
   // Only Praya has a rolling release so far; the other desktops ship their
   // development build alone.
   const [prayaChannel, setPrayaChannel] = useState<'rolling' | 'development'>(
@@ -348,8 +359,8 @@ function Download() {
     { id: 'development' as const, label: d.developmentTab },
   ]
 
-  const developmentPanel = (edition: 'praya' | 'kde' | 'xfce') => {
-    const isoUrl = developmentIsoUrl(edition)
+  const developmentPanel = (desktop: 'praya' | 'kde' | 'xfce') => {
+    const isoUrl = developmentIsoUrl(desktop)
     return (
       <ReleasePanel
         d={d}
@@ -381,12 +392,14 @@ function Download() {
           className="mt-8 flex gap-1 overflow-x-auto shadow-[inset_0_-1px_0_var(--color-fd-border)] [scrollbar-width:none]"
         >
           {tabs.map(({ id, label }) => (
-            <button
+            <Link
               key={id}
-              type="button"
+              to="/$lang/download/$edition"
+              params={{ lang, edition: id }}
+              // Switching tabs shouldn't throw the reader back to the top.
+              resetScroll={false}
               role="tab"
               aria-selected={tab === id}
-              onClick={() => setTab(id)}
               // The selected tab draws its underline over the rule, so the
               // panel below reads as hanging off it.
               className={`shrink-0 whitespace-nowrap border-b-2 px-3 py-2.5 sm:px-4 text-sm font-medium transition-colors ${
@@ -396,7 +409,7 @@ function Download() {
               }`}
             >
               {label}
-            </button>
+            </Link>
           ))}
         </div>
 
