@@ -244,7 +244,7 @@ const translations = {
       edgeMonitoring: {
         title: 'BlankOn Edge Monitoring',
         intro:
-          'BlankOn Edge Monitoring adalah BlankOn Edge yang sudah dilengkapi perangkat pemantauan jaringan dan layanan. Edge adalah sistem yang sangat minimalis berbasis BlankOn Linux Sinambung, berukuran sekitar 300 MB, yang dibuat untuk mesin edge, home lab, serta sebagai dasar untuk produk baru dan riset. Edisi ini menambahkan semua yang dibutuhkan untuk mengubah mesin tersebut menjadi pemantau jaringan, penyaring DNS, atau server home lab kecil.',
+          'BlankOn Edge Monitoring adalah BlankOn Edge yang sudah dilengkapi perangkat pemantauan jaringan dan layanan. Edge adalah sistem yang sangat minimalis berbasis BlankOn Linux Sinambung, berukuran sekitar 300 MB, yang dibuat untuk mesin edge, home lab, serta sebagai dasar untuk produk baru dan riset. Edisi ini, berukuran sekitar 800 MB, menambahkan semua yang dibutuhkan untuk mengubah mesin tersebut menjadi pemantau jaringan, penyaring DNS, atau server home lab kecil.',
         setup:
           'Jalankan `sudo blankon-edge-monitoring-setup`, pilih layanan yang Anda inginkan dari menu teks sederhana, jawab beberapa pertanyaan, dan layanan tersebut akan terpasang dan berjalan. Setiap layanan beserta dependensinya sudah tersedia di dalam ISO, sehingga pemasangan tidak memerlukan koneksi internet. Ini cocok untuk jaringan terisolasi, lokasi dengan konektivitas buruk, atau mesin baru di sisi router yang harus menyediakan DNS sebelum internet berfungsi.',
         servicesHeading: 'Layanan yang disertakan:',
@@ -547,7 +547,7 @@ const translations = {
       edgeMonitoring: {
         title: 'BlankOn Edge Monitoring',
         intro:
-          'BlankOn Edge Monitoring is BlankOn Edge with a network monitoring and services toolkit built in. Edge is a very minimalist system based on BlankOn Linux Sinambung, about 300 MB, made for edge machines, home labs and as a base for new products and research. This edition adds everything needed to turn that machine into a network monitor, DNS filter or small home-lab server.',
+          'BlankOn Edge Monitoring is BlankOn Edge with a network monitoring and services toolkit built in. Edge is a very minimalist system based on BlankOn Linux Sinambung, about 300 MB, made for edge machines, home labs and as a base for new products and research. This edition, around 800 MB, adds everything needed to turn that machine into a network monitor, DNS filter or small home-lab server.',
         setup:
           'Run `sudo blankon-edge-monitoring-setup`, pick the services you want from a simple text menu, answer a few questions, and they are installed and running. Every service and its dependencies ship on the ISO, so setup needs no internet connection. That suits isolated networks, sites with poor connectivity, or a fresh router-side box that has to provide DNS before the internet works.',
         servicesHeading: 'Included services:',
