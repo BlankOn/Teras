@@ -242,7 +242,6 @@ const translations = {
       developmentTab: 'Pengembangan',
       edgeMonitoringTab: 'Edge Monitoring',
       edgeMonitoring: {
-        title: 'BlankOn Edge Monitoring',
         intro:
           'BlankOn Edge Monitoring adalah BlankOn Edge yang sudah dilengkapi perangkat pemantauan jaringan dan layanan. Edge adalah sistem yang sangat minimalis berbasis BlankOn Linux Sinambung, berukuran sekitar 300 MB, yang dibuat untuk mesin edge, home lab, serta sebagai dasar untuk produk baru dan riset. Edisi ini, berukuran sekitar 800 MB, menambahkan semua yang dibutuhkan untuk mengubah mesin tersebut menjadi pemantau jaringan, penyaring DNS, atau server home lab kecil.',
         setup:
@@ -545,7 +544,6 @@ const translations = {
       developmentTab: 'Development',
       edgeMonitoringTab: 'Edge Monitoring',
       edgeMonitoring: {
-        title: 'BlankOn Edge Monitoring',
         intro:
           'BlankOn Edge Monitoring is BlankOn Edge with a network monitoring and services toolkit built in. Edge is a very minimalist system based on BlankOn Linux Sinambung, about 300 MB, made for edge machines, home labs and as a base for new products and research. This edition, around 800 MB, adds everything needed to turn that machine into a network monitor, DNS filter or small home-lab server.',
         setup:

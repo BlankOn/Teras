@@ -134,8 +134,7 @@ function ReleasePanel({
   warning?: Array<string>
   // Only the build that moves every day is worth following with zsync.
   zsync?: boolean
-  // A longer write-up of the edition, kept below the file details so the
-  // download button stays near the top.
+  // A longer write-up of the edition, read before the download card.
   about?: ReactNode
   onDownload: () => void
 }) {
@@ -146,6 +145,8 @@ function ReleasePanel({
       {description && (
         <p className="mt-6 text-sm text-fd-muted-foreground">{description}</p>
       )}
+
+      {about}
 
       {warning && (
         <div className="mt-6 space-y-2 rounded-lg border border-yellow-400/40 bg-yellow-400/10 px-4 py-3 text-sm text-yellow-700 dark:text-yellow-300">
@@ -241,8 +242,6 @@ function ReleasePanel({
           </CodeBlock>
         </div>
       )}
-
-      {about}
     </>
   )
 }
@@ -269,25 +268,20 @@ function EdgeMonitoringAbout({
   s: ReturnType<typeof getTranslations>['downloadPage']['edgeMonitoring']
 }) {
   return (
-    <div className="mt-8">
-      <h2 className="mb-3 text-sm font-semibold uppercase tracking-wide text-fd-muted-foreground">
-        {s.title}
-      </h2>
-      <div className="space-y-3 text-sm text-fd-muted-foreground">
-        <p>{withInlineCode(s.setup)}</p>
-        <p>{s.servicesHeading}</p>
-        <ul className="list-disc space-y-1 pl-5">
-          {s.services.map(({ name, text }) => (
-            <li key={name}>
-              <span className="font-medium text-fd-foreground">{name}</span>:{' '}
-              {text}
-            </li>
-          ))}
-        </ul>
-        {s.closing.map((paragraph) => (
-          <p key={paragraph}>{paragraph}</p>
+    <div className="mt-6 space-y-3 text-sm text-fd-muted-foreground">
+      <p>{withInlineCode(s.setup)}</p>
+      <p>{s.servicesHeading}</p>
+      <ul className="list-disc space-y-1 pl-5">
+        {s.services.map(({ name, text }) => (
+          <li key={name}>
+            <span className="font-medium text-fd-foreground">{name}</span>:{' '}
+            {text}
+          </li>
         ))}
-      </div>
+      </ul>
+      {s.closing.map((paragraph) => (
+        <p key={paragraph}>{paragraph}</p>
+      ))}
     </div>
   )
 }
@@ -381,7 +375,10 @@ function Download() {
 
         <div
           role="tablist"
-          className="mt-8 flex gap-1 border-b border-fd-border"
+          // On narrow phones the row scrolls on its own rather than widening
+          // the page. The rule underneath is an inset shadow because a
+          // scrolling row would clip a tab hanging over a real border.
+          className="mt-8 flex gap-1 overflow-x-auto shadow-[inset_0_-1px_0_var(--color-fd-border)] [scrollbar-width:none]"
         >
           {tabs.map(({ id, label }) => (
             <button
@@ -390,9 +387,9 @@ function Download() {
               role="tab"
               aria-selected={tab === id}
               onClick={() => setTab(id)}
-              // The selected tab carries the underline down onto the border,
-              // so the panel below reads as hanging off it.
-              className={`-mb-px border-b-2 px-3 py-2.5 sm:px-4 text-sm font-medium transition-colors ${
+              // The selected tab draws its underline over the rule, so the
+              // panel below reads as hanging off it.
+              className={`shrink-0 whitespace-nowrap border-b-2 px-3 py-2.5 sm:px-4 text-sm font-medium transition-colors ${
                 tab === id
                   ? 'border-fd-primary text-fd-foreground'
                   : 'border-transparent text-fd-muted-foreground hover:text-fd-foreground'
