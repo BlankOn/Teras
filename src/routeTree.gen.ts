@@ -15,9 +15,10 @@ import { Route as ApiSearchRouteImport } from './routes/api/search'
 import { Route as LangTeamRouteImport } from './routes/$lang/team'
 import { Route as LangRevivalRouteImport } from './routes/$lang/revival'
 import { Route as LangNewsRouteImport } from './routes/$lang/news'
-import { Route as LangDownloadRouteImport } from './routes/$lang/download'
+import { Route as LangDownloadIndexRouteImport } from './routes/$lang/download/index'
 import { Route as LangWikiSplatRouteImport } from './routes/$lang/wiki/$'
 import { Route as LangNewsSlugRouteImport } from './routes/$lang/news_.$slug'
+import { Route as LangDownloadEditionRouteImport } from './routes/$lang/download/$edition'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -49,9 +50,9 @@ const LangNewsRoute = LangNewsRouteImport.update({
   path: '/$lang/news',
   getParentRoute: () => rootRouteImport,
 } as any)
-const LangDownloadRoute = LangDownloadRouteImport.update({
-  id: '/$lang/download',
-  path: '/$lang/download',
+const LangDownloadIndexRoute = LangDownloadIndexRouteImport.update({
+  id: '/$lang/download/',
+  path: '/$lang/download/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LangWikiSplatRoute = LangWikiSplatRouteImport.update({
@@ -64,87 +65,99 @@ const LangNewsSlugRoute = LangNewsSlugRouteImport.update({
   path: '/$lang/news/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LangDownloadEditionRoute = LangDownloadEditionRouteImport.update({
+  id: '/$lang/download/$edition',
+  path: '/$lang/download/$edition',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/$lang/download': typeof LangDownloadRoute
   '/$lang/news': typeof LangNewsRoute
   '/$lang/revival': typeof LangRevivalRoute
   '/$lang/team': typeof LangTeamRoute
   '/api/search': typeof ApiSearchRoute
   '/$lang': typeof LangIndexRoute
+  '/$lang/download/$edition': typeof LangDownloadEditionRoute
   '/$lang/news/$slug': typeof LangNewsSlugRoute
   '/$lang/wiki/$': typeof LangWikiSplatRoute
+  '/$lang/download': typeof LangDownloadIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/$lang/download': typeof LangDownloadRoute
   '/$lang/news': typeof LangNewsRoute
   '/$lang/revival': typeof LangRevivalRoute
   '/$lang/team': typeof LangTeamRoute
   '/api/search': typeof ApiSearchRoute
   '/$lang': typeof LangIndexRoute
+  '/$lang/download/$edition': typeof LangDownloadEditionRoute
   '/$lang/news/$slug': typeof LangNewsSlugRoute
   '/$lang/wiki/$': typeof LangWikiSplatRoute
+  '/$lang/download': typeof LangDownloadIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/$lang/download': typeof LangDownloadRoute
   '/$lang/news': typeof LangNewsRoute
   '/$lang/revival': typeof LangRevivalRoute
   '/$lang/team': typeof LangTeamRoute
   '/api/search': typeof ApiSearchRoute
   '/$lang/': typeof LangIndexRoute
+  '/$lang/download/$edition': typeof LangDownloadEditionRoute
   '/$lang/news_/$slug': typeof LangNewsSlugRoute
   '/$lang/wiki/$': typeof LangWikiSplatRoute
+  '/$lang/download/': typeof LangDownloadIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
-    | '/$lang/download'
     | '/$lang/news'
     | '/$lang/revival'
     | '/$lang/team'
     | '/api/search'
     | '/$lang'
+    | '/$lang/download/$edition'
     | '/$lang/news/$slug'
     | '/$lang/wiki/$'
+    | '/$lang/download'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
-    | '/$lang/download'
     | '/$lang/news'
     | '/$lang/revival'
     | '/$lang/team'
     | '/api/search'
     | '/$lang'
+    | '/$lang/download/$edition'
     | '/$lang/news/$slug'
     | '/$lang/wiki/$'
+    | '/$lang/download'
   id:
     | '__root__'
     | '/'
-    | '/$lang/download'
     | '/$lang/news'
     | '/$lang/revival'
     | '/$lang/team'
     | '/api/search'
     | '/$lang/'
+    | '/$lang/download/$edition'
     | '/$lang/news_/$slug'
     | '/$lang/wiki/$'
+    | '/$lang/download/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  LangDownloadRoute: typeof LangDownloadRoute
   LangNewsRoute: typeof LangNewsRoute
   LangRevivalRoute: typeof LangRevivalRoute
   LangTeamRoute: typeof LangTeamRoute
   ApiSearchRoute: typeof ApiSearchRoute
   LangIndexRoute: typeof LangIndexRoute
+  LangDownloadEditionRoute: typeof LangDownloadEditionRoute
   LangNewsSlugRoute: typeof LangNewsSlugRoute
   LangWikiSplatRoute: typeof LangWikiSplatRoute
+  LangDownloadIndexRoute: typeof LangDownloadIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -191,11 +204,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LangNewsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/$lang/download': {
-      id: '/$lang/download'
+    '/$lang/download/': {
+      id: '/$lang/download/'
       path: '/$lang/download'
       fullPath: '/$lang/download'
-      preLoaderRoute: typeof LangDownloadRouteImport
+      preLoaderRoute: typeof LangDownloadIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/$lang/wiki/$': {
@@ -212,19 +225,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LangNewsSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/$lang/download/$edition': {
+      id: '/$lang/download/$edition'
+      path: '/$lang/download/$edition'
+      fullPath: '/$lang/download/$edition'
+      preLoaderRoute: typeof LangDownloadEditionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  LangDownloadRoute: LangDownloadRoute,
   LangNewsRoute: LangNewsRoute,
   LangRevivalRoute: LangRevivalRoute,
   LangTeamRoute: LangTeamRoute,
   ApiSearchRoute: ApiSearchRoute,
   LangIndexRoute: LangIndexRoute,
+  LangDownloadEditionRoute: LangDownloadEditionRoute,
   LangNewsSlugRoute: LangNewsSlugRoute,
   LangWikiSplatRoute: LangWikiSplatRoute,
+  LangDownloadIndexRoute: LangDownloadIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

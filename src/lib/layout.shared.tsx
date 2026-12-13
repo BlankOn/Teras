@@ -240,7 +240,56 @@ const translations = {
       rollingTab: 'Stabil',
       edgeTab: 'Edge',
       developmentTab: 'Pengembangan',
-      edgeReleaseValue: 'Kandidat Rilis',
+      edgeMonitoringTab: 'Edge Monitoring',
+      edgeMonitoring: {
+        intro:
+          'BlankOn Edge Monitoring adalah BlankOn Edge yang sudah dilengkapi perangkat pemantauan jaringan dan layanan. Edge adalah sistem yang sangat minimalis berbasis BlankOn Linux Sinambung, berukuran sekitar 300 MB, yang dibuat untuk mesin edge, home lab, serta sebagai dasar untuk produk baru dan riset. Edisi ini, berukuran sekitar 800 MB, menambahkan semua yang dibutuhkan untuk mengubah mesin tersebut menjadi pemantau jaringan, penyaring DNS, atau server home lab kecil.',
+        setup:
+          'Jalankan `sudo blankon-edge-monitoring-setup`, pilih layanan yang Anda inginkan dari menu teks sederhana, jawab beberapa pertanyaan, dan layanan tersebut akan terpasang dan berjalan. Setiap layanan beserta dependensinya sudah tersedia di dalam ISO, sehingga pemasangan tidak memerlukan koneksi internet. Ini cocok untuk jaringan terisolasi, lokasi dengan konektivitas buruk, atau mesin baru di sisi router yang harus menyediakan DNS sebelum internet berfungsi.',
+        servicesHeading: 'Layanan yang disertakan:',
+        services: [
+          {
+            name: 'Pi-hole',
+            text: 'pemblokiran iklan dan pelacak di seluruh jaringan, dengan dasbor kueri',
+          },
+          {
+            name: 'Unbound',
+            text: 'resolver DNS rekursif milik Anda sendiri, berdiri sendiri atau di belakang Pi-hole',
+          },
+          {
+            name: 'Uptime Kuma',
+            text: 'pemantauan uptime dan peringatan untuk host dan situs web',
+          },
+          {
+            name: 'ntopng',
+            text: 'analisis lalu lintas jaringan secara langsung',
+          },
+          {
+            name: 'MRTG',
+            text: 'grafik lalu lintas, beban, dan memori untuk mesin ini dan perangkat SNMP',
+          },
+          {
+            name: 'Mikhmon',
+            text: 'pemantauan hotspot MikroTik dan pengelolaan voucher',
+          },
+          {
+            name: 'fail2ban',
+            text: 'perlindungan dari serangan brute-force SSH',
+          },
+          {
+            name: 'cloudflared',
+            text: 'akses jarak jauh yang aman melalui Cloudflare Tunnel',
+          },
+          {
+            name: 'Docker',
+            text: 'menjalankan apa pun lainnya sebagai kontainer',
+          },
+        ],
+        closing: [
+          'Setiap layanan berjalan sebagai layanan systemd biasa, bukan di dalam kontainer, sehingga cukup ringan untuk perangkat keras kecil. Anda dapat memakai satu akun admin bersama untuk semua antarmuka web. Dari menu yang sama, Anda nantinya dapat memeriksa status, mengaktifkan, menonaktifkan, atau menghapus layanan. Setelah mesin terhubung ke internet, ntopng dan cloudflared diperbarui dari repositori vendornya melalui apt.',
+          'Gunakan sebagai mesin DNS dan pemantauan untuk home lab, pemantau jaringan untuk kantor atau kampus, pendamping hotspot MikroTik, atau titik awal untuk perangkat edge buatan Anda sendiri.',
+        ],
+      },
       edgeDescription:
         'Edge adalah sistem yang sangat minimalis berbasis BlankOn Linux Sinambung, berukuran sekitar 300 MB, yang ditujukan untuk dipasang di mesin edge atau home lab, atau menjadi tempat bereksperimen untuk membangun produk baru maupun melakukan riset di atasnya.',
       rollingReleaseValue: 'Rilis Bergulir',
@@ -493,7 +542,50 @@ const translations = {
       rollingTab: 'Stable',
       edgeTab: 'Edge',
       developmentTab: 'Development',
-      edgeReleaseValue: 'Release Candidate',
+      edgeMonitoringTab: 'Edge Monitoring',
+      edgeMonitoring: {
+        intro:
+          'BlankOn Edge Monitoring is BlankOn Edge with a network monitoring and services toolkit built in. Edge is a very minimalist system based on BlankOn Linux Sinambung, about 300 MB, made for edge machines, home labs and as a base for new products and research. This edition, around 800 MB, adds everything needed to turn that machine into a network monitor, DNS filter or small home-lab server.',
+        setup:
+          'Run `sudo blankon-edge-monitoring-setup`, pick the services you want from a simple text menu, answer a few questions, and they are installed and running. Every service and its dependencies ship on the ISO, so setup needs no internet connection. That suits isolated networks, sites with poor connectivity, or a fresh router-side box that has to provide DNS before the internet works.',
+        servicesHeading: 'Included services:',
+        services: [
+          {
+            name: 'Pi-hole',
+            text: 'network-wide ad and tracker blocking, with a query dashboard',
+          },
+          {
+            name: 'Unbound',
+            text: 'your own recursive DNS resolver, alone or behind Pi-hole',
+          },
+          {
+            name: 'Uptime Kuma',
+            text: 'uptime monitoring and alerts for hosts and websites',
+          },
+          { name: 'ntopng', text: 'live network traffic analysis' },
+          {
+            name: 'MRTG',
+            text: 'traffic, load and memory graphs for this machine and SNMP devices',
+          },
+          {
+            name: 'Mikhmon',
+            text: 'MikroTik hotspot monitoring and voucher management',
+          },
+          {
+            name: 'fail2ban',
+            text: 'protection against SSH brute-force attacks',
+          },
+          {
+            name: 'cloudflared',
+            text: 'secure remote access through Cloudflare Tunnel',
+          },
+          { name: 'Docker', text: 'run anything else as containers' },
+        ],
+        closing: [
+          "Each service runs as a plain systemd service, not in a container, so it is light enough for small hardware. You can share one admin account across the web interfaces. From the same menu you can later check status, enable, disable or uninstall services. Once the machine is online, ntopng and cloudflared update from their vendors' repositories through apt.",
+          'Use it as a home-lab DNS and monitoring box, a network monitor for an office or campus, a MikroTik hotspot companion, or a starting point for your own edge appliance.',
+        ],
+      },
       edgeDescription:
         'Edge is a very minimalist system based on BlankOn Linux Sinambung, around 300 MB, intended to be deployed to edge machines or home labs, or to serve as a playground for building new products or doing research on top of it.',
       rollingReleaseValue: 'Rolling Release',
