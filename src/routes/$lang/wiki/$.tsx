@@ -75,7 +75,7 @@ const clientLoader = browserCollections.wiki.createClientLoader({
           <DocsTitle>{frontmatter.title}</DocsTitle>
           {editPath && (
             <a
-              href={`https://github.com/BlankOn/revival/edit/main/${editPath}`}
+              href={`https://github.com/BlankOn/blankon-linux/edit/main/${editPath}`}
               target="_blank"
               rel="noopener noreferrer"
               className="mt-1 shrink-0 rounded-md border border-fd-border px-2.5 py-1 text-xs text-fd-muted-foreground transition-colors hover:bg-fd-accent hover:text-fd-accent-foreground"
