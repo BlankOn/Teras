@@ -265,6 +265,18 @@ async function processDirectory(
 const AUTO_INDEX_DIRS = ['UserGuides']
 
 /**
+ * Read the frontmatter title of a page, without the quotes around it
+ */
+function readTitle(page) {
+  const value = page.match(/^title:\s*(.+)$/m)?.[1].trim()
+  // convertToMdx writes titles with JSON.stringify; pages that bring their own
+  // frontmatter may use single quotes or none
+  if (/^".*"$/.test(value)) return JSON.parse(value)
+  if (/^'.*'$/.test(value)) return value.slice(1, -1).replaceAll("''", "'")
+  return value
+}
+
+/**
  * Replace the body of each section index with a list of the pages under it
  */
 async function generateIndexes() {
@@ -290,8 +302,7 @@ async function generateIndexes() {
           path.join(sectionDir, entry.name, 'index.mdx'),
           'utf-8',
         )
-        const title =
-          page.match(/^title:\s*(.+)$/m)?.[1].trim() ?? humanize(entry.name)
+        const title = readTitle(page) ?? humanize(entry.name)
         items.push({ title, href: `/en/wiki/${dir}/${entry.name}` })
       } catch (error) {
         if (error.code !== 'ENOENT') throw error
